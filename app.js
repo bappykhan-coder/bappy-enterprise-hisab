@@ -123,12 +123,12 @@ function homeView(){const t=totals(),todayRows=allRows().filter(r=>r.date===toda
  ${!S.entries.length&&!S.deals.length?`<div class="cornbox" style="margin-top:12px"><b>নতুন হিসাব শুরু করুন</b><p style="margin:4px 0">কেনা লিখুন চেপে প্রথম কেনাটা লিখুন, মজুদ আর খাতা নিজে নিজেই তৈরি হয়ে যাবে।</p></div>`:""}
  ${open.length?`<button class="cornbox" style="width:100%;text-align:left;margin-top:12px" onclick="go('orders')"><b>চলমান অর্ডার ${bn(open.length)}টি</b> · দেখুন →</button>`:""}
  ${sec("ইনসাইট · লাভ-ক্ষতি",`<a href="#" onclick="go('insight');return false">পুরো ইনসাইট দেখুন →</a>`)}${periodToggle(period,"setPeriod")}${summaryGrid(period)}
- ${sec("গুদামে মজুদ",`<a href="#" onclick="go('products');return false">সব পণ্য</a>`)}
+ ${sec("গুদামে মজুদ",`<a href="#" onclick="go('products');return false">সব পণ্য →</a>`)}
  <div class="prodgrid">${S.products.map(p=>prodCard(p,t)).join("")||'<div class="card">এখনো কোনো পণ্য নেই।</div>'}</div>
  ${sec("আজকের লেনদেন",todayRows.length?`<button class="printpill" onclick="openDay('${today()}')">প্রিন্ট / ডাউনলোড</button>`:"")}
  <div class="list">${todayRows.length?todayRows.map(r=>r.html()).join(""):'<div class="row">আজ এখনো কোনো হিসাব লেখা হয়নি।</div>'}</div>
  ${sec("আজকের হিসাব মিলানো")}${dayCard(today())}`}
-function prodCard(p,t){return `<div class="prod">${(p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name]))?`<img class="ph" src="${p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name])}">`:`<div class="ph">${esc(p.name[0]||"প")}</div>`}
+function prodCard(p,t){return `<div class="prod"><div class="phwrap"><span class="namechip">${esc(p.name)}</span>${(p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name]))?`<img class="ph" src="${p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name])}">`:`<div class="ph">${esc(p.name[0]||"প")}</div>`}</div>
  <div class="bd"><b style="font-size:18px">${esc(p.name)}</b><div class="dim" style="font-size:14px">গুদামে মজুদ</div>
  <div class="stock" style="${(t.stock[p.name]||0)<0?"color:var(--red)":""}">${bn(t.stock[p.name]||0)} <small>${esc(p.unit||"কেজি")}</small></div>
  <div class="dim" style="font-size:14px">${t.avgRate[p.name]?"গড় কেনা দর "+money(t.avgRate[p.name])+"/"+esc(p.unit||"কেজি"):"এখনো কেনা হয়নি"}</div></div></div>`}
