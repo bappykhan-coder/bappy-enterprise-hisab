@@ -460,7 +460,7 @@ function insightView(){const pr=profitFor(period),t=totals();
  <div>বেচা ${money(pr.sale)} · কেনা ${money(buy)} · খরচ ${money(pr.exp)}</div></div>
  ${pr.cp?`<button class="cornbox" style="width:100%;text-align:left;margin-top:12px;border:1px solid var(--corn)" onclick="go('commission')">
  <b>কমিশন ব্যবসা</b> — উপরের লাভে যোগ আছে, মজুদে নেই · লাভ/ক্ষতি <b>${money(pr.cp)}</b></button>`:""}
- ${chartCard(period==="day"?"গত ১৪ দিনের আপ-ডাউন":"গত ১২ মাসের আপ-ডাউন",monthlyProfit())}
+ ${chartCard("গত ১২ মাসের আপ-ডাউন",monthlyProfit())}
  ${Object.keys(expCat).length?`${sec(labels[period]+" খরচের ধরন অনুযায়ী")}<div class="list">
   ${Object.entries(expCat).map(([c,v])=>`<div class="row"><span class="grow t">${esc(c)}</span><b>${money(v)}</b></div>`).join("")}
   <div class="row"><span class="grow t">মোট খরচ</span><b class="neg">${money(pr.exp)}</b></div></div>`:""}
@@ -481,8 +481,7 @@ function productsView(){const t=totals();return `${sec("পণ্য ও মজ�
  <div><label>একক</label><select name="unit">${["কেজি","মন","বস্তা","পিস","লিটার"].map(u=>`<option>${u}</option>`).join("")}</select></div></div>
  <div><label>পণ্যের ছবি (ঐচ্ছিক)</label><div id="npPrev"></div>
  <label class="btn soft" style="padding:12px">ছবি যোগ করুন<input type="file" accept="image/*" hidden onchange="readImg(this,'npPrev')"></label></div>
- <button class="btn accent" style="padding:14px">পণ্য যোগ করুন</button></form></div>
-}`}
+ <button class="btn accent" style="padding:14px">পণ্য যোগ করুন</button></form></div>`}
 window.openProduct=id=>{const p=S.products.find(x=>x.id===id);let photo=p.photo||"";window._setImg=v=>photo=v;
  openSheet("পণ্য বদলান",`<form id="pf" style="display:grid;gap:14px">
  <div class="fgrid2"><div><label>পণ্যের নাম</label><input name="name" value="${esc(p.name)}" required></div>
