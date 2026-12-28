@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f3f6f0;color:#17251b}
+header{background:#14532d;color:#fff;padding:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:30px}header p{margin:3px 0}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:10px;padding:11px 15px;background:#e7efe4;font-size:16px;cursor:pointer}
+button.on,button.primary{background:#15803d;color:#fff}button.danger{background:#fee2e2;color:#991b1b}
+main{max-width:1100px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}.big{font-size:28px;font-weight:800}
+form.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+label{display:grid;gap:5px;font-weight:600}input,select,textarea{padding:11px;border:1px solid #bbb;border-radius:9px;font-size:16px;width:100%}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+#modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:5}
+.receipt{background:#fff;max-width:420px;width:100%;padding:24px;text-align:center}.receipt table td{border:0}
+@media(max-width:640px){h1{font-size:24px}th,td{padding:7px;font-size:14px}}
+@media print{body>*{display:none}#modal{display:block;position:static;background:#fff}.receipt button{display:none}}
