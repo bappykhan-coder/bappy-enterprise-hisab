@@ -106,7 +106,7 @@ function homeView(){const t=totals(),todayRows=allRows().filter(r=>r.date===toda
  const cpawna=Object.values(t.cdue).filter(v=>v>0).reduce((a,b)=>a+b,0),cdena=-Object.values(t.cdue).filter(v=>v<0).reduce((a,b)=>a+b,0);
  const open=S.orders.filter(o=>o.status==="pending"||o.status==="confirmed");
  const monthDeals=S.deals.filter(d=>inPeriod(d.date,"month"));
- return `${header(true)}<div class="chips">${S.products.slice(0,4).map(p=>`<span class="chip">${esc(p.name)} · ${bn(t.stock[p.name]||0)} ${esc(p.unit||"কেজি")}</span>`).join("")}<span class="chip date">আজ, ${bn(new Date().getDate())} ${MONTHS[new Date().getMonth()]}</span></div>
+ return `${header(true).replace("</div></div>","")}<div class="chips">${S.products.slice(0,4).map(p=>`<span class="chip">${esc(p.name)} · ${bn(t.stock[p.name]||0)} ${esc(p.unit||"কেজি")}</span>`).join("")}<span class="chip date">আজ, ${bn(new Date().getDate())} ${MONTHS[new Date().getMonth()]}</span></div></div>
  <div class="hero"><div style="display:flex;justify-content:space-between;gap:12px"><div><div style="opacity:.8;font-size:14px">হাতে নগদ</div><div class="amt">${money(t.cash)}</div></div>
  <div class="pills"><button onclick="openSettings()">মূলধন ও টার্গেট</button><button class="y" onclick="openReceipt('test')">প্রিন্টার টেস্ট</button><button onclick="lockApp()">লক করুন</button></div></div>
  <div class="hero-grid"><div><small>ব্যাংকে টাকা</small><b>${money(t.bank)}</b></div><div><small>সাধারণ পাওনা</small><b>${money(pawna)}</b></div><div><small>সাধারণ দেনা</small><b>${money(dena)}</b></div></div></div>
@@ -453,7 +453,7 @@ function insightView(){const pr=profitFor(period),t=totals();
  const yearSale=S.entries.filter(e=>e.type==="sale"&&inPeriod(e.date,"year")).reduce((s,e)=>s+(+e.amount||0),0);
  const tbar=(label,cur,target)=>target>0?`<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between"><b>${label}</b><span class="dim">${money(cur)} / ${money(target)}</span></div>
   <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,cur/target*100)}%"></i></div>
-  <span class="dim">${bn(Math.round(cur/target*100))}% হয়েছে${cur<target?" · আর বাকি "+money(target-cur):" · টার্গেট পূরণ হয়েছে"}</span></div>`:"";
+  <span class="dim">${bn(Math.round(cur/target*100))}% হয়েছে${cur<target?" · আর বাকি "+money(target-cur):" · টার্গেট পূরণ হয়েছে"}</span></div></div></div>`:"";
  return `${sec("ইনসাইট — লাভ হচ্ছে, না ক্ষতি?")}${periodToggle(period,"setPeriod")}
  <div style="margin-top:12px;border-radius:24px;padding:20px;text-align:center;color:#fff;background:${pr.total>=0?"var(--accent)":"var(--red)"}">
  <div>${labels[period]} লাভ/ক্ষতি (আনুমানিক)</div><div style="font-size:48px;font-weight:800">${money(pr.total)}</div>
