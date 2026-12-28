@@ -71,3 +71,4 @@ nav.bottom button.on{background:var(--green-soft);color:var(--accent)}nav.bottom
 .wrap{max-width:1100px}
 
 #sheet[hidden]{display:none!important}
+.header{background:linear-gradient(90deg,rgba(13,51,29,.97),rgba(20,83,45,.88) 55%,rgba(20,83,45,.55)),url(img/bhutta.jpg) center/cover}
