@@ -9,7 +9,7 @@ const MONTHS=["জানুয়ারি","ফেব্রুয়ারি",
 const fmtDate=d=>{if(!d)return"";const[y,m,dd]=d.split("-").map(Number);const t=today(),yest=new Date(Date.now()-864e5).toISOString().slice(0,10);
  return (d===t?"আজ, ":d===yest?"গতকাল, ":"")+bn(dd)+" "+MONTHS[m-1]+" "+bn(y)};
 let S;try{S=JSON.parse(localStorage.getItem("be_state"))}catch(e){}
-if(!S||!S.products)S={products:["ভুট্টা","ধান","গম","সরিষা"].map(name=>({id:uid(),name,unit:"কেজি",photo:""})),parties:[],entries:[],orders:[],deals:[],cpay:[],receiptNo:1,opening:{cash:0,bank:0},targets:{ms:0,mp:0,ys:0,yp:0}};
+if(!S||!S.products)S={products:["ভুট্টা","ধান","গম","সরিষা"].map(name=>({id:uid(),name,unit:"কেজি",photo:({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[name]||"")})),parties:[],entries:[],orders:[],deals:[],cpay:[],receiptNo:1,opening:{cash:0,bank:0},targets:{ms:0,mp:0,ys:0,yp:0}};
 S.targets=S.targets||{ms:0,mp:0,ys:0,yp:0};S.opening=S.opening||{cash:0,bank:0};
 let tab="home",user=null,token=localStorage.getItem("be_token")||"",period="day",cperiod="month",orderDir="received",orderStatus="open",histFilter="all",calcTarget=null;
 const saveLocal=()=>{try{localStorage.setItem("be_state",JSON.stringify(S))}catch(e){}};
@@ -128,7 +128,7 @@ function homeView(){const t=totals(),todayRows=allRows().filter(r=>r.date===toda
  ${sec("আজকের লেনদেন",todayRows.length?`<button class="printpill" onclick="openDay('${today()}')">প্রিন্ট / ডাউনলোড</button>`:"")}
  <div class="list">${todayRows.length?todayRows.map(r=>r.html()).join(""):'<div class="row">আজ এখনো কোনো হিসাব লেখা হয়নি।</div>'}</div>
  ${sec("আজকের হিসাব মিলানো")}${dayCard(today())}`}
-function prodCard(p,t){return `<div class="prod">${p.photo?`<img class="ph" src="${p.photo}">`:`<div class="ph">${esc(p.name[0]||"প")}</div>`}
+function prodCard(p,t){return `<div class="prod">${(p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name]))?`<img class="ph" src="${p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name])}">`:`<div class="ph">${esc(p.name[0]||"প")}</div>`}
  <div class="bd"><b style="font-size:18px">${esc(p.name)}</b><div class="dim" style="font-size:14px">গুদামে মজুদ</div>
  <div class="stock" style="${(t.stock[p.name]||0)<0?"color:var(--red)":""}">${bn(t.stock[p.name]||0)} <small>${esc(p.unit||"কেজি")}</small></div>
  <div class="dim" style="font-size:14px">${t.avgRate[p.name]?"গড় কেনা দর "+money(t.avgRate[p.name])+"/"+esc(p.unit||"কেজি"):"এখনো কেনা হয়নি"}</div></div></div>`}
@@ -471,7 +471,7 @@ function insightView(){const pr=profitFor(period),t=totals();
  ${sec("পণ্য অনুযায়ী মজুদ ও গড় দর")}<div class="list">${S.products.map(p=>`<div class="row"><span class="grow t">${esc(p.name)}</span>
  <span style="text-align:right"><b class="pos">${bn(t.stock[p.name]||0)} ${esc(p.unit||"কেজি")}</b><br><small class="dim">${t.avgRate[p.name]?"গড় কেনা "+money(t.avgRate[p.name])+"/"+esc(p.unit||"কেজি"):"এখনো কেনা হয়নি"}</small></span></div>`).join("")}</div>`}
 function productsView(){const t=totals();return `${sec("পণ্য ও মজুদ")}
- <div style="display:grid;gap:12px">${S.products.map(p=>`<div class="prod">${p.photo?`<img class="ph" style="height:160px" src="${p.photo}">`:`<div class="ph" style="height:160px">${esc(p.name[0]||"প")}</div>`}
+ <div style="display:grid;gap:12px">${S.products.map(p=>`<div class="prod">${(p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name]))?`<img class="ph" style="height:160px" src="${p.photo||({"ভুট্টা":"img/bhutta.jpg","ধান":"img/dhan.jpg","গম":"img/gom.jpg","সরিষা":"img/sorisha.jpg"}[p.name])}">`:`<div class="ph" style="height:160px">${esc(p.name[0]||"প")}</div>`}
  <div class="bd" style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:18px">${esc(p.name)}</b>
  <div>মজুদ <b class="pos">${bn(t.stock[p.name]||0)} ${esc(p.unit||"কেজি")}</b>${t.avgRate[p.name]?" · গড় কেনা দর "+money(t.avgRate[p.name])+"/"+esc(p.unit||"কেজি"):""}</div></div>
  <button class="soft" style="border-radius:999px;padding:8px 16px" onclick="openProduct('${p.id}')">বদলান</button></div></div>`).join("")}</div>
