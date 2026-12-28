@@ -67,3 +67,6 @@ nav.bottom button.on{background:var(--green-soft);color:var(--accent)}nav.bottom
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.keys button{height:72px;border-radius:16px;background:var(--surface);font-size:32px;font-weight:800;border:1px solid var(--border)}
 .keys .op{background:var(--corn);color:#2a1d00}.keys .eqb{background:var(--accent);color:#fff}.keys .del{background:var(--red-soft);color:var(--red);font-size:20px}
 @media print{body>*{display:none}#sheet{display:block;position:static;background:#fff}.sheet{max-height:none;box-shadow:none}.noprint{display:none!important}}
+/* desktop view on mobile */
+.wrap{max-width:1100px}
+
