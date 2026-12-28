@@ -599,5 +599,5 @@ window.openDay=date=>{const rows=allRows().filter(r=>r.date===date);
  ${dayCard(date)}<div class="list">${rows.length?rows.map(r=>r.html()).join(""):'<div class="row">কোনো লেনদেন নেই।</div>'}</div>
  <button class="btn accent noprint" onclick="window.print()">প্রিন্ট / PDF ডাউনলোড</button>`)};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-(async()=>{if(CFG&&token){try{user=await sb("/auth/v1/user");await syncPull()}catch(e){token="";localStorage.removeItem("be_token")}}
+(async()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.get("access_token")){token=h.get("access_token");localStorage.setItem("be_token",token);history.replaceState(null,"",location.pathname);try{user=await sb("/auth/v1/user");await syncPull();render();const pw=prompt("নতুন পাসওয়ার্ড দিন");if(pw){await sb("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:pw})});alert("পাসওয়ার্ড বদলে গেছে")}return}catch(e){}}if(CFG&&token){try{user=await sb("/auth/v1/user");await syncPull()}catch(e){token="";localStorage.removeItem("be_token")}}
  render()})();
