@@ -75,3 +75,5 @@ nav.bottom button.on{background:var(--green-soft);color:var(--accent)}nav.bottom
 .header,.header h1,.header p{color:#fff!important}
 .chip{background:var(--green-soft);color:var(--accent)}
 .header .chips{padding:0 20px 20px;margin-top:0}.header .chip{background:#ffffff26;color:#fff}
+@media(max-width:640px){.wrap{padding:12px 12px 96px}.header h1{font-size:24px}.header-in{padding:16px;gap:12px}.header .chips{padding:0 16px 16px}.chip{font-size:13px;padding:5px 10px}.grid2,.grid3,.hero-grid{grid-template-columns:1fr 1fr}.amt{font-size:30px}nav.bottom button{font-size:11px}img{max-width:100%}}
+@media(max-width:380px){.grid2,.grid3{grid-template-columns:1fr}.header h1{font-size:21px}}
