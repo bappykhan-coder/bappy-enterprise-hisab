@@ -24,7 +24,7 @@ const header=(home)=>`<div class="header"><div class="header-in">${LOGO}<div><h1
 function lockScreen(err=""){$("#root").innerHTML=`<div class="lockwrap">${header(false)}
  <section class="card lockcard"><h2>পাসওয়ার্ড দিয়ে ঢুকুন</h2><p class="dim" style="font-size:15px">হিসাব দেখতে আপনার ইমেইল ও পাসওয়ার্ড দিন। ভুল পাসওয়ার্ডে ঢোকা যাবে না।</p>
  <form id="loginForm" style="display:grid;gap:16px;margin-top:16px">
- <div><label>ইমেইল</label><input name="email" type="email" required autocomplete="username" placeholder="আপনার ইমেইল"></div>
+ <div><label>ইমেইল</label><input name="email" type="email" required autocomplete="username" value="bk1138119@gmail.com"></div>
  <div><label>পাসওয়ার্ড/PIN</label><div class="pwwrap"><input name="password" type="password" required autocomplete="current-password" placeholder="••••"><button type="button" class="pillbtn" onclick="togglePw(this)">দেখুন</button></div></div>
  ${err?`<div class="err">${esc(err)}</div>`:""}
  <button class="btn accent" id="loginBtn">ঢুকুন</button></form>
